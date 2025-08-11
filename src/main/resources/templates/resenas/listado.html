@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{layout/plantilla :: head}"></head>
+    <body>
+        <header th:replace="~{layout/plantilla :: header}"></header>
+
+        <main class="container py-4">
+            <h1 class="mb-3">Reseñas</h1>
+
+            <div class="row g-3" id="grid-resenas"></div>
+
+            <hr class="my-4"/>
+            <h4>Deja tu reseña</h4>
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label">Tu nombre</label><input id="r-nombre" class="form-control"></div>
+                <div class="col-md-6">
+                    <label class="form-label">Calificación</label>
+                    <select id="r-rate" class="form-select">
+                        <option value="5">★★★★★</option>
+                        <option value="4">★★★★☆</option>
+                        <option value="3">★★★☆☆</option>
+                        <option value="2">★★☆☆☆</option>
+                        <option value="1">★☆☆☆☆</option>
+                    </select>
+                </div>
+                <div class="col-12"><label class="form-label">Comentario</label><textarea id="r-coment" class="form-control" rows="3"></textarea></div>
+                <div class="col-12"><button class="btn btn-primary" id="r-guardar">Publicar</button></div>
+            </div>
+        </main>
+
+        <section th:replace="~{layout/plantilla :: modals}"></section>
+        <footer th:replace="~{layout/plantilla :: footer}">
+
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+            <script th:src="@{/js/cart.js}"></script>
+        </footer>
+
+        <script>
+            (function () {
+                const KEY = "pit_resenas";
+                function read() {
+                    try {
+                        return JSON.parse(localStorage.getItem(KEY) || "[]");
+                    } catch (e) {
+                        return [];
+                    }
+                }
+                function write(d) {
+                    localStorage.setItem(KEY, JSON.stringify(d));
+                }
+                function stars(n) {
+                    n = Number(n) || 0;
+                    return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
+                }
+                function render() {
+                    const grid = document.getElementById("grid-resenas");
+                    const data = read();
+                    grid.innerHTML = "";
+                    if (data.length === 0) {
+                        grid.innerHTML = `<div class="col-12 text-muted">Sé el primero en dejar una reseña.</div>`;
+                        return;
+                    }
+                    data.forEach(r => {
+                        const col = document.createElement("div");
+                        col.className = "col-12 col-md-6 col-lg-4";
+                        col.innerHTML = `
+                <div class="card h-100"><div class="card-body">
+                  <div class="d-flex justify-content-between">
+                    <strong>${r.nombre || "Cliente"}</strong>
+                    <span class="text-warning">${stars(r.rate)}</span>
+                  </div>
+                  <p class="mt-2 mb-0">${r.coment || ""}</p>
+                  <small class="text-muted">${new Date(r.fecha).toLocaleDateString()}</small>
+                </div></div>`;
+                        grid.appendChild(col);
+                    });
+                }
+                document.addEventListener("DOMContentLoaded", function () {
+                    render();
+                    document.getElementById("r-guardar").addEventListener("click", function () {
+                        const nombre = document.getElementById("r-nombre").value.trim();
+                        const rate = document.getElementById("r-rate").value;
+                        const coment = document.getElementById("r-coment").value.trim();
+                        const data = read();
+                        data.unshift({nombre, rate, coment, fecha: Date.now()});
+                        write(data);
+                        document.getElementById("r-nombre").value = "";
+                        document.getElementById("r-coment").value = "";
+                        document.getElementById("r-rate").value = "5";
+                        render();
+                    });
+                });
+            })();
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script th:src="@{/js/cart.js}"></script>
+    </body>
+</html>

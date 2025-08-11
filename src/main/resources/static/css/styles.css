@@ -1,0 +1,35 @@
+/* Color corporativo */
+.bg-pitstore {
+    background-color: #7A0E0E !important;
+}
+
+.badge-pitstore {
+    background-color: #7A0E0E !important;
+}
+
+/* Navbar más grande */
+.navbar {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    font-size: 1.15rem;
+}
+
+/* Logo en navbar */
+.navbar-brand img {
+    height: 56px !important;
+}
+
+/* Footer más alto */
+footer.bg-pitstore {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+    font-size: 1.08rem;
+}
+
+/* Logo central de 300px, centrado */
+.hero-logo {
+    width: 300px !important;
+    height: auto;
+    display: block;
+    margin: 0 auto 1rem auto;
+}
