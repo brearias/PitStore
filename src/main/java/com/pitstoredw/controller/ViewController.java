@@ -10,17 +10,13 @@ public class ViewController {
   public String home() { return "index"; }
 
   @GetMapping("/productos")
-  public String productos() { return "productos/listado"; 
-  }
+  public String productos() { return "productos/listado"; }
 
   @GetMapping("/carrito")
   public String carrito() { return "carrito/ver"; }
 
-  @GetMapping("/checkout")
-  public String checkout() { return "checkout"; }
+
 
   @GetMapping("/resenas")
   public String resenas() { return "resenas/listado"; }
-  
-  
 }
